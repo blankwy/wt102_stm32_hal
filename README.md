@@ -13,7 +13,7 @@
 - 配置/校准命令使用阻塞发送，避免 DMA 引用 SDK 栈上临时缓冲区。
 - 示例程序通过 USART2 按新数据到达情况输出 `yaw,gyroY,gyroZ`。
 
-## 目录说明
+## 文件说明
 
 | 文件 | 说明 |
 | --- | --- |
@@ -24,6 +24,11 @@
 | [REG.h](Users/Modules/wt102/REG.h) | 传感器寄存器与输出类型定义 |
 | [u_uart.c](Users/Modules/u_uart/u_uart.c) | 示例使用的阻塞串口输出工具 |
 | [main.c](Core/Src/main.c) | STM32F407 初始化与数据转发示例 |
+
+## 迁徙使用
+只需拷贝 [/Users/Modules/wt102](/Users/Modules/wt102)下的文件，主要是 `wt102.c/.h` ，并保留官方c sdk（`wit_c_sdk.c/.h` `REG.h`） 
+
+配置UART后将句柄传入`WT102_Init()`参数即可适配
 
 ## 硬件连接
 
